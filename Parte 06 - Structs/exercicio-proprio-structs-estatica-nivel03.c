@@ -56,8 +56,7 @@ void buscarProduto (Produto *produtos, int totalProdutos) {
     scanf("%49s", nomeProduto);
 
     printf("ENTREI NA FUNCAO BUSCAR\n");
-    do
-    {
+    do {
         for (int i = 0; i < totalProdutos; i++) {
             if (strcmp(produtos[i].nome, nomeProduto) == 0) {
                 achouProduto = 1;
