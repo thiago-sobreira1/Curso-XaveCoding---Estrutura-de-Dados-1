@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
 
 typedef struct _produto {
     char nome[50];
@@ -11,8 +13,14 @@ int main() {
 
     Produto *produto = (Produto*) malloc(n * sizeof(Produto));
 
+    if (produto == NULL) {
+        printf("Falha na alocacao!\n");
+        return 1;
+    }
+    
+
     // Cadastrar produtos.
-    printf("---------- CADASTRAR PRODUTO ----------");
+    printf("---------- CADASTRAR PRODUTO ----------\n");
     for(int i = 0; i < n; i++) {
         printf("Digite o nome do produto %d: \n", i + 1);
         scanf("%49s", produto[i].nome);
@@ -23,49 +31,57 @@ int main() {
     }
 
     // Listar produtos.
-    printf("---------- LISTAR PRODUTOS ----------");
+    printf("---------- LISTAR PRODUTOS ----------\n");
     for(int i = 0; i < n; i++) {
         printf("Produto %d: %s\n", i + 1, produto[i].nome);
-        printf("Preço: %d: %.2f\n", i + 1, produto[i].preco);
+        printf("Preço: %.2f\n", produto[i].preco);
         puts("");
     }
 
     // Buscar produtos.
-    int achouProduto = 1;
+    int achouProduto = 0;
     char buscarProduto[50];
-    int indice;
+    int indiceBuscaProduto;
 
-    printf("---------- BUSCAR PRODUTO ----------");
+    printf("---------- BUSCAR PRODUTO ----------\n");
     printf("Digite o nome do produto: \n");
-    scanf("%49s", &buscarProduto);
+    scanf("%49s", buscarProduto);
     
     do {
         for(int i = 0; i < n; i++) {
             if (strcmp(produto[i].nome, buscarProduto) == 0) {
                 achouProduto = 1;
-                indice = i;
-            } else {
-                printf("Produto não encontrado!\n");
-                printf("Tente novamente\n");
-            }       
+                indiceBuscaProduto = i;
+            }    
         }
+        if (achouProduto == 0) {
+            printf("Produto não encontrado!\n");
+            printf("Tente novamente\n");
+            scanf("%49s", buscarProduto);
+        }   
     } while (achouProduto == 0);
+
+    puts("");
+    printf("Produto encontrado:\n");
+    printf("Produto: %s\n", produto[indiceBuscaProduto].nome);
+    printf("Preço: %.2f\n", produto[indiceBuscaProduto].preco);
+
+    puts("");
 
     // Atualizar produtos.
     int produtoEscolhido, opcaoEscolhidaAtualizar;
 
-    printf("---------- ATUALIZAR PRODUTOS ----------");
+    printf("---------- ATUALIZAR PRODUTOS ----------\n");
 
     printf("Lista de produtos:\n");
-    for (int i = 0; i < n; i++) // obs: não sei se por estar antes do novo "n = 5" pode exibir a quantidade antiga de "n = 3"
-    {
-        for(int i = 0; i < n; i++) {
-            printf("Produto %d: %s\n", i + 1, produto[i].nome);
-            printf("Preço: %d: %.2f\n", i + 1, produto[i].preco);
-            puts("");
-        }
+    
+    // obs: não sei se por estar antes do novo "n = 5" pode exibir a quantidade antiga de "n = 3"
+    for(int i = 0; i < n; i++) {
+        printf("Produto %d: %s\n", i + 1, produto[i].nome);
+        printf("Preço: %.2f\n", produto[i].preco);
+        puts("");
     }
-
+    
     printf("Digite o número do produto para atualizar: \n");
     scanf("%d", &produtoEscolhido);
 
@@ -74,7 +90,7 @@ int main() {
         scanf("%d", &produtoEscolhido);
     }
     
-    printf("O que deseja atualizar do produto %s: \n", produto[opcaoEscolhidaAtualizar].nome);
+    printf("\nO que deseja atualizar do produto: %s \n", produto[produtoEscolhido - 1].nome);
     printf("Digite (1) para nome \n");
     printf("Digite (2) para preço \n");
     scanf("%d", &opcaoEscolhidaAtualizar);
@@ -94,11 +110,19 @@ int main() {
             scanf("%f", &produto[produtoEscolhido - 1].preco); 
         }
     }
+
+    printf("\nPRODUTOS ATUALIZADOS: \n");
+    for(int i = 0; i < n; i++) {
+        printf("Produto %d: %s\n", i + 1, produto[i].nome);
+        printf("Preço: %.2f\n", produto[i].preco);
+        puts("");
+    }
+    
     
     // Excluir produtos.
     int produtoExcluir; // pelo indice
 
-    printf("---------- EXCLUIR PRODUTOS ----------");
+    printf("---------- EXCLUIR PRODUTOS ----------\n");
     printf("Lista de produtos:\n");
     for (int i = 0; i < n; i++) {
             printf("Produto %d: %s\n", i + 1, produto[i].nome);
@@ -124,9 +148,16 @@ int main() {
     n--;
     printf("Produto excluido com sucesso!\n");
 
+    printf("\nPRODUTOS ATUALIZADOS: \n");
+    for(int i = 0; i < n; i++) {
+        printf("Produto %d: %s\n", i + 1, produto[i].nome);
+        printf("Preço: %.2f\n", produto[i].preco);
+        puts("");
+    }
+
     // Expandir o vetor conforme necessário.
 
-    printf("---------- EXPANDIR PRODUTOS ----------");
+    printf("---------- EXPANDIR PRODUTOS ----------\n");
 
     printf("Digite o novo quantidade de produtos: \n");
     scanf("%d", &n);
@@ -140,4 +171,14 @@ int main() {
     } else {
         produto = temp;
     }
+
+    printf("\nPRODUTOS ATUALIZADOS: \n");
+    for(int i = 0; i < n; i++) {
+        printf("Produto %d: %s\n", i + 1, produto[i].nome);
+        printf("Preço: %.2f\n", produto[i].preco);
+        puts("");
+    }
+
+    free(produto);
+    produto = NULL;
 }
