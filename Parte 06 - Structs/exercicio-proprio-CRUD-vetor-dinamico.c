@@ -166,14 +166,18 @@ int main() {
         scanf("%d", &novaQuantidade);
     }
 
-    Produto *temp = realloc(produto, novaQuantidade * sizeof(*produto));
+    if (novaQuantidade > capacidade) {
+        Produto *temp = realloc(produto, novaQuantidade * sizeof(*produto));
 
-    if (temp == NULL) {
+        if (temp == NULL) {
         printf("Nao foi possivel aumentar o vetor.\n");
         free(produto);
         return 1;
-    } else {
-        produto = temp;
+        } else {
+            produto = temp;
+        }
+
+        capacidade = novaQuantidade;
     }
 
     for(int i = n; i < novaQuantidade; i++) {
@@ -186,7 +190,7 @@ int main() {
     }
     
     n = novaQuantidade;
-    capacidade = novaQuantidade;
+    // capacidade = novaQuantidade;
 
     printf("\nPRODUTOS ATUALIZADOS: \n");
     for(int i = 0; i < n; i++) {
