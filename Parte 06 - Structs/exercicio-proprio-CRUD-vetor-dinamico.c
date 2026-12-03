@@ -10,14 +10,14 @@ typedef struct _produto {
 
 int main() {
     int n = 3;
+    int capacidade = 3; 
+    //A alocação inicial deve usar capacidade, pois ela representa o espaço reservado
 
-    Produto *produto = (Produto*) malloc(n * sizeof(Produto));
+    Produto *produto = (Produto*) malloc(capacidade * sizeof(Produto));
 
     if (produto == NULL) {
-        printf("Falha na alocacao!\n");
         return 1;
     }
-    
 
     // Cadastrar produtos.
     printf("---------- CADASTRAR PRODUTO ----------\n");
@@ -100,15 +100,13 @@ int main() {
         scanf("%d", &opcaoEscolhidaAtualizar);   
     }
 
-    if (opcaoEscolhidaAtualizar >= 1 && opcaoEscolhidaAtualizar <= 2) {
-        if (opcaoEscolhidaAtualizar == 1) {
-            printf("Digite o nome: ");
-            scanf("%49s", produto[produtoEscolhido - 1].nome); 
-        } 
-        if (opcaoEscolhidaAtualizar == 2) {
-            printf("Digite o preço: ");
-            scanf("%f", &produto[produtoEscolhido - 1].preco); 
-        }
+    if (opcaoEscolhidaAtualizar == 1) {
+        printf("Digite o nome: ");
+        scanf("%49s", produto[produtoEscolhido - 1].nome); 
+    } 
+    if (opcaoEscolhidaAtualizar == 2) {
+        printf("Digite o preço: ");
+        scanf("%f", &produto[produtoEscolhido - 1].preco); 
     }
 
     printf("\nPRODUTOS ATUALIZADOS: \n");
@@ -156,13 +154,19 @@ int main() {
     }
 
     // Expandir o vetor conforme necessário.
+    int novaQuantidade;
 
     printf("---------- EXPANDIR PRODUTOS ----------\n");
 
     printf("Digite o novo quantidade de produtos: \n");
-    scanf("%d", &n);
+    scanf("%d", &novaQuantidade);
 
-    Produto *temp = realloc(produto, n * sizeof(*produto));
+    while(novaQuantidade <= 0 || novaQuantidade <= n) {
+        printf("Digite o novo quantidade de produtos: \n");
+        scanf("%d", &novaQuantidade);
+    }
+
+    Produto *temp = realloc(produto, novaQuantidade * sizeof(*produto));
 
     if (temp == NULL) {
         printf("Nao foi possivel aumentar o vetor.\n");
@@ -172,6 +176,18 @@ int main() {
         produto = temp;
     }
 
+    for(int i = n; i < novaQuantidade; i++) {
+        printf("Digite o nome do produto %d: \n", i + 1);
+        scanf("%49s", produto[i].nome);
+
+        printf("Digite o preço do produto %d: \n", i + 1);
+        scanf("%f", &produto[i].preco);
+        puts("");
+    }
+    
+    n = novaQuantidade;
+    capacidade = novaQuantidade;
+
     printf("\nPRODUTOS ATUALIZADOS: \n");
     for(int i = 0; i < n; i++) {
         printf("Produto %d: %s\n", i + 1, produto[i].nome);
@@ -179,6 +195,8 @@ int main() {
         puts("");
     }
 
+
+    
     free(produto);
     produto = NULL;
 }
